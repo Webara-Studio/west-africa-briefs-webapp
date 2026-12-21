@@ -13,6 +13,21 @@ export const metadata: Metadata = {
   title: "West Africa Daily Briefs",
   description:
     "Daily research on West African business, markets, and investment opportunities. Covering crypto, agribusiness, energy, stocks, governance, and trade.",
+  icons: {
+    icon: [
+      { url: "/W.webp", sizes: "any", type: "image/webp" },
+      { url: "/favicon/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon/favicon.ico" },
+    ],
+    apple: [
+      {
+        url: "/favicon/apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+  },
   openGraph: {
     title: "West Africa Daily Briefs",
     description:
