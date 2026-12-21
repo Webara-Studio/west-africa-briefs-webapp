@@ -32,7 +32,7 @@ const sourceBriefs = [
 ];
 
 export const metadata: Metadata = {
-  title: "Digital Ghana: Product and App-Building Themes | West Africa Daily Briefs",
+  title: "Digital Ghana: Product and App-Building Themes",
   description:
     "An editorial synthesis of four 2026 West Africa Daily Briefs on Ghanaian digital products, mobile-money workflows, trust and local operating constraints.",
   alternates: { canonical: CANONICAL_URL },
