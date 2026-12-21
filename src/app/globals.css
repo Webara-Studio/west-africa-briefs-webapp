@@ -94,6 +94,30 @@ html, body {
   background: var(--accent-gold);
 }
 
+/* The category links remain touch-scrollable on narrow phones instead of widening the document. */
+.main-nav {
+  min-width: 0;
+  max-width: 48vw;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.main-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.main-nav a {
+  flex: 0 0 auto;
+}
+
+@media (min-width: 640px) {
+  .main-nav {
+    max-width: none;
+    overflow-x: visible;
+  }
+}
+
 /* Prose styles for rendered markdown */
 .prose-brief h1 {
   font-size: 1.75rem;

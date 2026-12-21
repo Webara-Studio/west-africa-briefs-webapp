@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getBriefs, getBriefBySlug, TOPIC_EMOJIS, SENTIMENT_COLORS } from "@/lib/data";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
@@ -21,15 +22,27 @@ export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
-}) {
+}): Promise<Metadata> {
   const { slug } = await params;
   const { brief } = await getBriefBySlug(slug);
 
-  if (!brief) return { title: "Brief Not Found" };
+  if (!brief) return { title: "Brief Not Found", robots: { index: false, follow: false } };
 
+  const canonical = `https://research.webarastudio.com/briefs/${slug}`;
+  const description = (brief.key_takeaways[0] ?? brief.topic).slice(0, 155);
   return {
-    title: `${brief.topic} — West Africa Daily Briefs`,
-    description: brief.key_takeaways[0] ?? brief.topic,
+    title: `${brief.topic} — ${brief.date}`,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      type: "article",
+      url: canonical,
+      title: brief.topic,
+      description,
+      publishedTime: new Date(`${brief.date}T00:00:00.000Z`).toISOString(),
+      siteName: "West Africa Daily Briefs",
+    },
+    twitter: { card: "summary", title: brief.topic, description },
   };
 }
 
@@ -60,9 +73,22 @@ export default async function BriefPage({
   const prevBrief = currentIndex > 0 ? sorted[currentIndex - 1] : null;
   const nextBrief =
     currentIndex < sorted.length - 1 ? sorted[currentIndex + 1] : null;
+  const articleJsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: brief.topic,
+    description: brief.key_takeaways[0] ?? brief.topic,
+    datePublished: `${brief.date}T00:00:00.000Z`,
+    dateModified: `${brief.date}T00:00:00.000Z`,
+    articleSection: brief.category,
+    mainEntityOfPage: `https://research.webarastudio.com/briefs/${slug}`,
+    author: { "@type": "Organization", name: "West Africa Daily Briefs" },
+    publisher: { "@type": "Organization", name: "West Africa Daily Briefs" },
+  }).replace(/</g, "\\u003c");
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: articleJsonLd }} />
       {/* Breadcrumb */}
       <nav className="mb-6 text-sm" aria-label="Breadcrumb">
         <ol className="flex items-center gap-2 text-text-muted flex-wrap">
@@ -148,6 +174,25 @@ export default async function BriefPage({
       <article className="prose-brief">
         <ReactMarkdown>{markdownContent}</ReactMarkdown>
       </article>
+
+      {/* Ghana app hub — only on the four briefs named in issue #16. */}
+      {brief.category === "tech" &&
+        ["2026-06-04", "2026-06-29", "2026-07-13", "2026-08-17"].includes(brief.date) && (
+          <section className="mt-8 p-5 rounded-card bg-bg-card border border-accent-gold/20">
+            <p className="text-xs font-semibold text-accent-gold uppercase tracking-wider mb-2">
+              Digital Ghana · Build-stage context
+            </p>
+            <p className="text-sm text-accent-cream/80 leading-relaxed">
+              These dated briefs explore digital-product ideas, not validated customer demand. If you are assessing a real workflow, compare the research with a scoped application build and verify provider access before promising integrations.
+            </p>
+            <a
+              href="https://websites.webarastudio.com/app-development-ghana.html"
+              className="inline-flex items-center gap-2 mt-3 text-sm font-semibold text-accent-gold hover:text-accent-gold-dark transition-colors"
+            >
+              App development in Ghana <span aria-hidden="true">→</span>
+            </a>
+          </section>
+        )}
 
       {/* Opportunities */}
       {brief.opportunities.length > 0 && (

@@ -102,7 +102,7 @@ export default function AboutPage() {
         <p>
           This project is built and maintained by{" "}
           <a
-            href="https://webarastudio.com"
+            href="https://www.webarastudio.com"
             target="_blank"
             rel="noopener noreferrer"
           >

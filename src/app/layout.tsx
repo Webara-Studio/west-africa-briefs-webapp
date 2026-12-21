@@ -9,17 +9,32 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+const BASE_URL = "https://research.webarastudio.com";
+
 export const metadata: Metadata = {
-  title: "West Africa Daily Briefs",
+  metadataBase: new URL(BASE_URL),
+  title: {
+    default: "West Africa Daily Briefs | Business, Markets & Investment Research",
+    template: "%s | West Africa Daily Briefs",
+  },
   description:
-    "Daily research on West African business, markets, and investment opportunities. Covering crypto, agribusiness, energy, stocks, governance, and trade.",
+    "Daily research and cited briefs on West African business, markets, technology, agribusiness, energy, trade and investment.",
+  alternates: { canonical: "/" },
   openGraph: {
     title: "West Africa Daily Briefs",
     description:
-      "Daily research on West African business, markets, and investment opportunities.",
+      "Daily research on West African business, markets and investment opportunities.",
+    url: BASE_URL,
     type: "website",
   },
+  twitter: {
+    card: "summary",
+    title: "West Africa Daily Briefs",
+    description:
+      "Daily research on West African business, markets and investment opportunities.",
+  },
 };
+
 
 export default function RootLayout({
   children,
@@ -48,7 +63,7 @@ export default function RootLayout({
                 </span>
               </Link>
 
-              <nav className="flex items-center gap-5" aria-label="Main navigation">
+              <nav className="main-nav flex items-center gap-5" aria-label="Main navigation">
                 <Link
                   href="/"
                   className="text-sm text-accent-cream/80 hover:text-accent-gold transition-colors"
@@ -194,6 +209,14 @@ export default function RootLayout({
                   </li>
                   <li>
                     <Link
+                      href="/digital-ghana"
+                      className="text-text-muted hover:text-accent-gold transition-colors"
+                    >
+                      Digital Ghana synthesis
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
                       href="/about"
                       className="text-text-muted hover:text-accent-gold transition-colors"
                     >
@@ -212,7 +235,7 @@ export default function RootLayout({
                   </li>
                   <li>
                     <a
-                      href="https://webarastudio.com"
+                      href="https://www.webarastudio.com"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-text-muted hover:text-accent-gold transition-colors"
@@ -228,7 +251,7 @@ export default function RootLayout({
               <p className="text-text-muted text-xs">
                 © {new Date().getFullYear()} West Africa Daily Briefs. Built by{" "}
                 <a
-                  href="https://webarastudio.com"
+                  href="https://www.webarastudio.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-accent-gold hover:text-accent-gold-dark"

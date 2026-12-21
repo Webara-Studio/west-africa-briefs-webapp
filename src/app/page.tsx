@@ -118,6 +118,18 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Digital Ghana synthesis */}
+      <section className="mb-12 sm:mb-16">
+        <Link
+          href="/digital-ghana"
+          className="block p-5 sm:p-6 rounded-card border border-border-subtle bg-bg-card hover:bg-bg-card-hover hover:border-accent-gold/30 transition-all"
+        >
+          <p className="text-xs font-semibold text-accent-gold uppercase tracking-wider mb-2">Digital Ghana</p>
+          <h2 className="text-lg sm:text-xl font-bold text-accent-cream mb-2">Product themes from the 2026 technology briefs</h2>
+          <p className="text-text-muted text-sm leading-relaxed">A dated synthesis with links to the four source briefs and practical product-scoping considerations.</p>
+        </Link>
+      </section>
+
       {/* Newsletter */}
       <section className="mb-12">
         <NewsletterSignup />
